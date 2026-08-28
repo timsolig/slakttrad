@@ -54,62 +54,72 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;overflow:auto;display:none}
 .view.on{display:block}
 
-/* ---------- generationslinjal ---------- */
-.ruler{
-  position:sticky;top:0;z-index:3;display:flex;height:26px;
-  background:var(--paper);border-bottom:1px solid var(--rule);width:max-content;min-width:100%;
-  padding-left:16px;
+/* ---------- timglas: anfader at vanster, attlingar at hoger ---------- */
+.canvas{width:max-content;min-width:100%;padding:20px 30px 90px 20px}
+.bildtext{
+  font:11px/1.7 var(--mono);color:var(--ink2);letter-spacing:.04em;
+  max-width:74ch;margin:0 0 18px;
 }
-.ruler span{
-  flex:0 0 var(--col);font:10px/26px var(--mono);letter-spacing:.14em;
-  color:var(--ink2);padding-left:16px;border-left:1px solid var(--rule2);
+.timglas{display:flex;align-items:center;width:max-content;min-width:100%}
+.halva{flex:0 0 auto}
+.halva.vanster{
+  direction:rtl;
+  background-image:repeating-linear-gradient(to left,var(--rule2) 0 1px,transparent 1px var(--col));
+  background-position:right 0;
 }
-.ruler span:first-child{border-left:0}
-
-/* ---------- träd ---------- */
-.canvas{
-  width:max-content;min-width:100%;padding:22px 30px 90px 16px;
+.halva.hoger{
   background-image:repeating-linear-gradient(to right,var(--rule2) 0 1px,transparent 1px var(--col));
-  background-position:16px 0;
+  background-position:34px 0;
 }
+.mittlinje{flex:0 0 2px;align-self:stretch;background:var(--blod);position:relative}
+.mittlinje span{
+  position:sticky;top:12px;display:block;writing-mode:vertical-rl;margin-left:7px;
+  font:10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blod);
+  white-space:nowrap;
+}
+
+/* ---------- trad ---------- */
 ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}
-ul.tree ul{padding-left:var(--col)}
+ul.tree ul{padding-inline-start:var(--col)}
 ul.tree li{position:relative;padding:4px 0}
-/* fästen: vågrät stump in till kortet, lodrät linje mellan syskon */
 ul.tree ul>li::before{
-  content:"";position:absolute;left:calc(-1 * var(--col) + var(--cardw));top:22px;
+  content:"";position:absolute;inset-inline-start:calc(-1 * var(--col) + var(--cardw));top:22px;
   width:calc(var(--col) - var(--cardw));border-top:1px solid var(--rule);
 }
 ul.tree ul>li::after{
-  content:"";position:absolute;left:calc(-1 * var(--col) + var(--cardw));top:0;bottom:0;
-  border-left:1px solid var(--rule);
+  content:"";position:absolute;inset-inline-start:calc(-1 * var(--col) + var(--cardw));top:0;bottom:0;
+  border-inline-start:1px solid var(--rule);
 }
 ul.tree ul>li:first-child::after{top:22px}
 ul.tree ul>li:last-child::after{bottom:calc(100% - 22px)}
 ul.tree ul>li:only-child::after{display:none}
+/* barnen hakar i mittlinjen i stallet for i ett kort */
+.ankare{height:0;width:0}
+.hoger>ul.tree>li>ul{padding-inline-start:34px}
+.hoger>ul.tree>li>ul>li::before{inset-inline-start:-34px;width:34px}
+.hoger>ul.tree>li>ul>li::after{inset-inline-start:-34px}
 
+.nod{position:relative;width:var(--cardw)}
 .card{
-  position:relative;width:var(--cardw);background:var(--card);
+  position:relative;width:var(--cardw);background:var(--card);direction:ltr;
   border:1px solid var(--rule);border-left:3px solid var(--rule);
   padding:7px 10px 8px;text-align:left;display:block;
 }
 .card:hover{border-color:var(--ink2)}
 .card:focus-visible{outline:2px solid var(--gron);outline-offset:2px}
-.card.sel{border-color:var(--gron);border-left-color:var(--gron);background:#fff}
+.card.sel{box-shadow:0 0 0 2px var(--gron)}
 .card.man{border-left-color:var(--gron)}
 .card.kvinna{border-left-color:var(--blod)}
 .card.tom{background:transparent;border-style:dashed;color:var(--ink2)}
-.coord{
-  font:10px/1.4 var(--mono);letter-spacing:.1em;color:var(--blod);display:block;
-}
+.card.mitt{background:#fff;border-color:var(--blod);border-width:2px;border-left-width:4px;padding:10px 12px 11px}
+.coord{font:10px/1.4 var(--mono);letter-spacing:.1em;color:var(--blod);display:block}
 .card.tom .coord{color:var(--ink2)}
 .namn{font-size:15px;line-height:1.25;display:block;margin:1px 0 2px}
+.card.mitt .namn{font-size:17px}
 .card.tom .namn{font-style:italic}
-.liv{font:10px/1.4 var(--mono);color:var(--ink2);display:block}
-.ort{font:10px/1.4 var(--mono);color:var(--ink2);display:block;font-style:normal}
-.nod{position:relative;width:var(--cardw)}
+.liv,.ort{font:10px/1.4 var(--mono);color:var(--ink2);display:block}
 .knapp{
-  position:absolute;right:-11px;top:8px;width:20px;height:20px;z-index:2;
+  position:absolute;inset-inline-end:-11px;top:8px;width:20px;height:20px;z-index:2;
   border:1px solid var(--rule);background:var(--paper);border-radius:50%;
   font:12px/18px var(--mono);text-align:center;color:var(--ink2);padding:0;
 }
@@ -133,6 +143,17 @@ ul.tree ul>li:only-child::after{display:none}
 .txtrad{padding:3px 6px;border-bottom:1px solid var(--rule2);font-size:14px}
 .txtrad .n{font:10px var(--mono);color:var(--ink2);margin-right:10px}
 .hint{font:12px/1.6 var(--mono);color:var(--ink2);max-width:60ch;margin:0 0 6px}
+.ref{display:flex;align-items:center;gap:7px;padding-bottom:9px}
+.ref label{font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ref select{font:12px var(--mono);background:var(--card);border:1px solid var(--rule);
+  color:var(--ink);padding:7px 6px;max-width:210px}
+.ref select:focus{outline:2px solid var(--gron);outline-offset:-1px}
+.knappar{display:flex;gap:7px;margin:12px 0 0;flex-wrap:wrap}
+.minknapp{font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 10px;border:1px solid var(--rule);color:var(--ink2);background:var(--paper)}
+.minknapp:hover{border-color:var(--ink);color:var(--ink)}
+.minknapp:focus-visible{outline:2px solid var(--gron);outline-offset:1px}
+.slakt{font-weight:600;color:var(--gron)}
 
 /* ---------- detaljruta ---------- */
 .panel{
@@ -191,11 +212,14 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
   </div>
   <div class="bar">
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-vy="anfader" aria-selected="true">Anfäder</button>
-      <button class="tab" role="tab" data-vy="attlingar" aria-selected="false">Ättlingar</button>
+      <button class="tab" role="tab" data-vy="trad" aria-selected="true">Släktträd</button>
       <button class="tab" role="tab" data-vy="register" aria-selected="false">Register</button>
       <button class="tab" role="tab" data-vy="bilagor" aria-selected="false">Bilagor</button>
       <button class="tab" role="tab" data-vy="om" aria-selected="false">Om</button>
+    </div>
+    <div class="ref">
+      <label for="jag">Släktskap från</label>
+      <select id="jag"></select>
     </div>
     <div class="search">
       <span class="count" id="traff"></span>
@@ -205,8 +229,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
 </header>
 
 <main>
-  <section class="view on" id="v-anfader"><div class="ruler" id="r-anfader"></div><div class="canvas" id="c-anfader"></div></section>
-  <section class="view" id="v-attlingar"><div class="ruler" id="r-attlingar"></div><div class="canvas" id="c-attlingar"></div></section>
+  <section class="view on" id="v-trad"><div class="canvas" id="c-trad"></div></section>
   <section class="view" id="v-register"><div class="lista" id="c-register"></div></section>
   <section class="view" id="v-bilagor"><div class="lista" id="c-bilagor"></div></section>
   <section class="view" id="v-om"><div class="lista" id="c-om"></div></section>
@@ -236,7 +259,8 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "II",
    "I",
    "A",
-   "B"
+   "B",
+   "C"
   ],
   "antal_personer": 263
  },
@@ -355,6 +379,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -447,6 +472,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -529,6 +555,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -607,6 +634,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "XI:899",
    "mor": "XI:900",
    "barn_ids": [
@@ -740,6 +768,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -866,6 +895,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -952,6 +982,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -1010,6 +1041,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1186,6 +1218,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1282,6 +1315,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1388,6 +1422,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1478,6 +1513,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1576,6 +1612,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1658,6 +1695,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1780,6 +1818,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1862,6 +1901,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -1968,6 +2008,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2072,6 +2113,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2184,6 +2226,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2274,6 +2317,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2358,6 +2402,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2434,6 +2479,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2546,6 +2592,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2620,6 +2667,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2734,6 +2782,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2824,6 +2873,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -2922,6 +2972,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3020,6 +3071,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3112,6 +3164,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3196,6 +3249,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "X:449",
    "mor": "X:450",
    "barn_ids": [
@@ -3356,6 +3410,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3478,6 +3533,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3618,6 +3674,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3714,6 +3771,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3806,6 +3864,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -3907,6 +3966,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4055,6 +4115,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4169,6 +4230,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4283,6 +4345,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "X:471",
    "mor": "X:472",
    "barn_ids": [
@@ -4399,6 +4462,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4505,6 +4569,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4642,6 +4707,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -4904,6 +4970,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5056,6 +5123,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5226,6 +5294,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5366,6 +5435,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5486,6 +5556,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5578,6 +5649,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5664,6 +5736,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5730,6 +5803,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5777,6 +5851,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5834,6 +5909,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -5942,6 +6018,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6028,6 +6105,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6150,6 +6228,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6256,6 +6335,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6392,6 +6472,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6500,6 +6581,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:133",
    "mor": "IX:134",
    "barn_ids": [
@@ -6680,6 +6762,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -6798,6 +6881,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:137",
    "mor": "IX:138",
    "barn_ids": [
@@ -6976,6 +7060,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:139",
    "mor": "IX:140",
    "barn_ids": [
@@ -7090,6 +7175,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:141",
    "mor": "IX:142",
    "barn_ids": [
@@ -7226,6 +7312,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:143",
    "mor": "IX:144",
    "barn_ids": [
@@ -7364,6 +7451,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:145",
    "mor": "IX:146",
    "barn_ids": [
@@ -7546,6 +7634,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -7684,6 +7773,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -7868,6 +7958,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8022,6 +8113,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8190,6 +8282,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8327,6 +8420,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8481,6 +8575,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8604,6 +8699,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -8740,6 +8836,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:163",
    "mor": "IX:164",
    "barn_ids": [
@@ -8886,6 +8983,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9014,6 +9112,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9155,6 +9254,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9323,6 +9423,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9446,6 +9547,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:173",
    "mor": "IX:174",
    "barn_ids": [
@@ -9606,6 +9708,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9743,6 +9846,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -9899,6 +10003,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:179",
    "mor": "IX:180",
    "barn_ids": [
@@ -10045,6 +10150,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -10187,6 +10293,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -10307,6 +10414,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -10483,6 +10591,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -10652,6 +10761,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:189",
    "mor": "IX:190",
    "barn_ids": [
@@ -10836,6 +10946,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:191",
    "mor": "IX:192",
    "barn_ids": [
@@ -10946,6 +11057,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -10991,6 +11103,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11036,6 +11149,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11081,6 +11195,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11126,6 +11241,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11171,6 +11287,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11216,6 +11333,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11261,6 +11379,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [],
@@ -11306,6 +11425,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11355,6 +11475,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11404,6 +11525,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11451,6 +11573,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11498,6 +11621,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11545,6 +11669,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11602,6 +11727,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11696,6 +11822,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -11813,6 +11940,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:225",
    "mor": "IX:226",
    "barn_ids": [
@@ -12081,6 +12209,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:227",
    "mor": "IX:228",
    "barn_ids": [
@@ -12248,6 +12377,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -12420,6 +12550,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:231",
    "mor": "IX:232",
    "barn_ids": [
@@ -12604,6 +12735,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:233",
    "mor": "IX:234",
    "barn_ids": [
@@ -12852,6 +12984,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "IX:235",
    "mor": "IX:236",
    "barn_ids": [
@@ -12975,6 +13108,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13109,6 +13243,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13187,6 +13322,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13309,6 +13445,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13415,6 +13552,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IX:245",
    "mor": "IX:246",
    "barn_ids": [
@@ -13545,6 +13683,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13643,6 +13782,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13729,6 +13869,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13795,6 +13936,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13842,6 +13984,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -13946,6 +14089,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:33",
    "mor": "VIII:34",
    "barn_ids": [
@@ -14174,6 +14318,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:35",
    "mor": "VIII:36",
    "barn_ids": [
@@ -14318,6 +14463,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:37",
    "mor": "VIII:38",
    "barn_ids": [
@@ -14526,6 +14672,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:39",
    "mor": "VIII:40",
    "barn_ids": [
@@ -14694,6 +14841,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:41",
    "mor": "VIII:42",
    "barn_ids": [
@@ -14870,6 +15018,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:43",
    "mor": "VIII:44",
    "barn_ids": [
@@ -15022,6 +15171,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15170,6 +15320,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15278,6 +15429,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:49",
    "mor": "VIII:50",
    "barn_ids": [
@@ -15412,6 +15564,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15498,6 +15651,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15622,6 +15776,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15756,6 +15911,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -15918,6 +16074,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -16030,6 +16187,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -16114,6 +16272,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -16210,6 +16369,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:65",
    "mor": "VIII:66",
    "barn_ids": [
@@ -16376,6 +16536,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:67",
    "mor": "VIII:68",
    "barn_ids": [
@@ -16537,6 +16698,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:69",
    "mor": "VIII:70",
    "barn_ids": [
@@ -16709,6 +16871,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:71",
    "mor": "VIII:72",
    "barn_ids": [
@@ -16837,6 +17000,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:73",
    "mor": "VIII:74",
    "barn_ids": [
@@ -16981,6 +17145,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:75",
    "mor": "VIII:76",
    "barn_ids": [
@@ -17097,6 +17262,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:77",
    "mor": "VIII:78",
    "barn_ids": [
@@ -17263,6 +17429,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:79",
    "mor": "VIII:80",
    "barn_ids": [
@@ -17411,6 +17578,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:81",
    "mor": "VIII:82",
    "barn_ids": [
@@ -17587,6 +17755,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:83",
    "mor": "VIII:84",
    "barn_ids": [
@@ -17750,6 +17919,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:85",
    "mor": "VIII:86",
    "barn_ids": [
@@ -17950,6 +18120,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:87",
    "mor": "VIII:88",
    "barn_ids": [
@@ -18106,6 +18277,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:89",
    "mor": "VIII:90",
    "barn_ids": [
@@ -18270,6 +18442,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:91",
    "mor": "VIII:92",
    "barn_ids": [
@@ -18380,6 +18553,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:93",
    "mor": "VIII:94",
    "barn_ids": [
@@ -18544,6 +18718,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:95",
    "mor": "VIII:96",
    "barn_ids": [
@@ -18670,6 +18845,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:105",
    "mor": "VIII:106",
    "barn_ids": [
@@ -18854,6 +19030,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:107",
    "mor": "VIII:108",
    "barn_ids": [
@@ -18994,6 +19171,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:109",
    "mor": "VIII:110",
    "barn_ids": [
@@ -19102,6 +19280,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:111",
    "mor": "VIII:112",
    "barn_ids": [
@@ -19330,6 +19509,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:113",
    "mor": "VIII:114",
    "barn_ids": [
@@ -19628,6 +19808,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:115",
    "mor": "VIII:116",
    "barn_ids": [
@@ -19773,6 +19954,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:117",
    "mor": "VIII:118",
    "barn_ids": [
@@ -19947,6 +20129,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:119",
    "mor": "VIII:120",
    "barn_ids": [
@@ -20103,6 +20286,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:121",
    "mor": "VIII:122",
    "barn_ids": [
@@ -20239,6 +20423,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:123",
    "mor": "VIII:124",
    "barn_ids": [
@@ -20351,6 +20536,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VIII:125",
    "mor": "VIII:126",
    "barn_ids": [
@@ -20487,6 +20673,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VIII:127",
    "mor": "VIII:128",
    "barn_ids": [
@@ -20575,6 +20762,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20622,6 +20810,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20669,6 +20858,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20716,6 +20906,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20763,6 +20954,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20810,6 +21002,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20857,6 +21050,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -20904,6 +21098,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -21008,6 +21203,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:17",
    "mor": "VII:18",
    "barn_ids": [
@@ -21208,6 +21404,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:19",
    "mor": "VII:20",
    "barn_ids": [
@@ -21336,6 +21533,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:21",
    "mor": "VII:22",
    "barn_ids": [
@@ -21476,6 +21674,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:23",
    "mor": "VII:24",
    "barn_ids": [
@@ -21648,6 +21847,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:25",
    "mor": "VII:26",
    "barn_ids": [
@@ -21818,6 +22018,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:27",
    "mor": "VII:28",
    "barn_ids": [
@@ -21956,6 +22157,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:29",
    "mor": "VII:30",
    "barn_ids": [
@@ -22090,6 +22292,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:31",
    "mor": "VII:32",
    "barn_ids": [
@@ -22218,6 +22421,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:33",
    "mor": "VII:34",
    "barn_ids": [
@@ -22416,6 +22620,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:35",
    "mor": "VII:36",
    "barn_ids": [
@@ -22571,6 +22776,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:37",
    "mor": "VII:38",
    "barn_ids": [
@@ -22759,6 +22965,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:39",
    "mor": "VII:40",
    "barn_ids": [
@@ -22936,6 +23143,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:41",
    "mor": "VII:42",
    "barn_ids": [
@@ -23124,6 +23332,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:43",
    "mor": "VII:44",
    "barn_ids": [
@@ -23305,6 +23514,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:45",
    "mor": "VII:46",
    "barn_ids": [
@@ -23501,6 +23711,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:47",
    "mor": "VII:48",
    "barn_ids": [
@@ -23677,6 +23888,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -23724,6 +23936,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": null,
    "mor": null,
    "barn_ids": [
@@ -23838,6 +24051,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:53",
    "mor": "VII:54",
    "barn_ids": [
@@ -24158,6 +24372,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:55",
    "mor": "VII:56",
    "barn_ids": [
@@ -24442,6 +24657,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:57",
    "mor": "VII:58",
    "barn_ids": [
@@ -24754,6 +24970,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:59",
    "mor": "VII:60",
    "barn_ids": [
@@ -24935,6 +25152,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:61",
    "mor": "VII:62",
    "barn_ids": [
@@ -25113,6 +25331,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VII:63",
    "mor": "VII:64",
    "barn_ids": [
@@ -25245,6 +25464,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VI:1",
    "mor": "VI:2",
    "barn_ids": [
@@ -25294,6 +25514,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VI:3",
    "mor": "VI:4",
    "barn_ids": [
@@ -25353,6 +25574,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:5",
    "mor": "VI:6",
    "barn_ids": [
@@ -25485,6 +25707,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:7",
    "mor": "VI:8",
    "barn_ids": [
@@ -25664,6 +25887,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": "1862-08-24"
     }
    ],
+   "bladgen": "",
    "far": "VI:9",
    "mor": "VI:10",
    "barn_ids": [
@@ -25913,6 +26137,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:11",
    "mor": "VI:12",
    "barn_ids": [
@@ -26186,6 +26411,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:13",
    "mor": "VI:14",
    "barn_ids": [
@@ -26565,6 +26791,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:15",
    "mor": "VI:16",
    "barn_ids": [
@@ -26780,6 +27007,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:17",
    "mor": "VI:18",
    "barn_ids": [
@@ -27010,6 +27238,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:19",
    "mor": "VI:20",
    "barn_ids": [
@@ -27253,6 +27482,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:21",
    "mor": "VI:22",
    "barn_ids": [
@@ -27557,6 +27787,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:23",
    "mor": "VI:24",
    "barn_ids": [
@@ -27721,6 +27952,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "VI:25",
    "mor": "VI:26",
    "barn_ids": [
@@ -27791,6 +28023,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:27",
    "mor": "VI:28",
    "barn_ids": [
@@ -28060,6 +28293,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:29",
    "mor": "VI:30",
    "barn_ids": [
@@ -28375,6 +28609,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "VI:31",
    "mor": "VI:32",
    "barn_ids": [
@@ -28608,6 +28843,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:1",
    "mor": "V:2",
    "barn_ids": [
@@ -28832,6 +29068,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:3",
    "mor": "V:4",
    "barn_ids": [
@@ -28987,6 +29224,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:5",
    "mor": "V:6",
    "barn_ids": [
@@ -29212,6 +29450,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:7",
    "mor": "V:8",
    "barn_ids": [
@@ -29424,6 +29663,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:9",
    "mor": "V:10",
    "barn_ids": [
@@ -29702,6 +29942,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:11",
    "mor": "V:12",
    "barn_ids": [
@@ -29907,6 +30148,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:13",
    "mor": "V:14",
    "barn_ids": [
@@ -30249,6 +30491,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "V:15",
    "mor": "V:16",
    "barn_ids": [
@@ -30502,6 +30745,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": "1912"
     }
    ],
+   "bladgen": "",
    "far": "IV:1",
    "mor": "IV:2",
    "barn_ids": [
@@ -30794,6 +31038,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IV:3",
    "mor": "IV:4",
    "barn_ids": [
@@ -31007,6 +31252,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IV:5",
    "mor": "IV:6",
    "barn_ids": [
@@ -31275,6 +31521,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "IV:7",
    "mor": "IV:8",
    "barn_ids": [
@@ -31513,6 +31760,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "III:1",
    "mor": "III:2",
    "barn_ids": [
@@ -31810,6 +32058,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "III:3",
    "mor": "III:4",
    "barn_ids": [
@@ -32028,6 +32277,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [
@@ -32277,6 +32527,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [
@@ -32472,6 +32723,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [
@@ -32724,6 +32976,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [
@@ -32927,6 +33180,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
     "2001- Karl Sten Bertil Pernelöv 1944-11-25"
    ],
    "barn": [],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [],
@@ -33055,6 +33309,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "II:1",
    "mor": "II:2",
    "barn_ids": [
@@ -33250,6 +33505,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:1",
    "mor": null,
    "barn_ids": [
@@ -33450,6 +33706,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:1",
    "mor": null,
    "barn_ids": [
@@ -33653,6 +33910,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:1",
    "mor": null,
    "barn_ids": [
@@ -33854,6 +34112,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:2",
    "mor": null,
    "barn_ids": [
@@ -34051,6 +34310,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:2",
    "mor": null,
    "barn_ids": [
@@ -34233,6 +34493,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:3",
    "mor": null,
    "barn_ids": [
@@ -34390,6 +34651,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
     "Sambo med Alexsandra Ringqvist sedan 2008"
    ],
    "barn": [],
+   "bladgen": "",
    "far": "I:3",
    "mor": null,
    "barn_ids": [],
@@ -34559,6 +34821,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:4",
    "mor": null,
    "barn_ids": [
@@ -34863,6 +35126,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:4",
    "mor": null,
    "barn_ids": [
@@ -35023,6 +35287,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "I:6",
    "mor": null,
    "barn_ids": [],
@@ -35130,6 +35395,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "I:6",
    "mor": null,
    "barn_ids": [
@@ -35265,6 +35531,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:11",
    "mor": null,
    "barn_ids": [],
@@ -35347,6 +35614,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:11",
    "mor": null,
    "barn_ids": [],
@@ -35429,6 +35697,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:12",
    "mor": null,
    "barn_ids": [],
@@ -35529,6 +35798,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:12",
    "mor": null,
    "barn_ids": [],
@@ -35661,6 +35931,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:13",
    "mor": null,
    "barn_ids": [],
@@ -35799,6 +36070,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:13",
    "mor": null,
    "barn_ids": [],
@@ -35931,6 +36203,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:13",
    "mor": null,
    "barn_ids": [],
@@ -36073,6 +36346,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "A:21",
    "mor": null,
    "barn_ids": [],
@@ -36193,6 +36467,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:21",
    "mor": null,
    "barn_ids": [],
@@ -36287,6 +36562,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:22",
    "mor": null,
    "barn_ids": [],
@@ -36387,6 +36663,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:22",
    "mor": null,
    "barn_ids": [],
@@ -36508,6 +36785,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "A:31",
    "mor": null,
    "barn_ids": [],
@@ -36680,6 +36958,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:31",
    "mor": null,
    "barn_ids": [],
@@ -36774,6 +37053,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:41",
    "mor": null,
    "barn_ids": [],
@@ -36874,6 +37154,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:41",
    "mor": null,
    "barn_ids": [],
@@ -36942,7 +37223,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "ord": 413,
    "blad": "Gen B (413)",
    "roll": null,
-   "namn": "Elin Mattsson Nygren 1:a förhållandet",
+   "namn": "Elin Mattsson Nygren",
    "namn_ort": "",
    "kon": null,
    "yrke": "",
@@ -36968,7 +37249,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    },
    "dodsorsak": "",
    "faddrar": "",
-   "ovrigt": "",
+   "ovrigt": "1:a förhållandet",
    "far_text": "Pierre Mikael Mattsson 41",
    "mor_text": "Linda Halvarsson",
    "foraldrar_extra": [],
@@ -36986,10 +37267,11 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      "extra": ""
     }
    ],
+   "bladgen": "",
    "far": "A:41",
    "mor": null,
    "barn_ids": [
-    "B:4131"
+    "C:4131"
    ],
    "antavla": [],
    "celler": {
@@ -37140,6 +37422,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:41",
    "mor": null,
    "barn_ids": [],
@@ -37240,6 +37523,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:42",
    "mor": null,
    "barn_ids": [],
@@ -37334,6 +37618,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:62",
    "mor": null,
    "barn_ids": [],
@@ -37436,6 +37721,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "",
    "far": "A:62",
    "mor": null,
    "barn_ids": [],
@@ -37501,8 +37787,8 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "not": ""
   },
   {
-   "id": "B:4131",
-   "gen": "B",
+   "id": "C:4131",
+   "gen": "C",
    "ord": 4131,
    "blad": "Gen B (4131)",
    "roll": null,
@@ -37538,6 +37824,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
    "foraldrar_extra": [],
    "gifte": [],
    "barn": [],
+   "bladgen": "B",
    "far": "B:413",
    "mor": null,
    "barn_ids": [],
@@ -37604,7 +37891,7 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
      ]
     ]
    },
-   "not": ""
+   "not": "Bladet heter Gen B (4131), men ordningsnumret har 4 siffror och ger generation C. Antavlan skriver ocksa C."
   }
  ],
  "antavla_attlingar": [
@@ -67211,7 +67498,8 @@ table.raw td:nth-child(2){color:var(--ink2);white-space:nowrap;width:46px}
 const D = JSON.parse(document.getElementById('data').textContent);
 const P = {}; D.personer.forEach(p => P[p.id] = p);
 const GEN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
-const ROT = 'I:1';
+let mitten = ['II:1', 'II:2'];   // släktforskningens utgångspunkt
+let jag = 'B:111';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar  = s => (String(s || '').match(/\b(1[4-9]\d\d|20\d\d)/) || [''])[0];
@@ -67227,25 +67515,41 @@ function ort(p){
 }
 function visningsnamn(p){ return p.namn || 'okänd'; }
 
-let vy = 'anfader', vald = ROT, rot = { anfader: ROT, attlingar: ROT };
-const oppna = { anfader: new Set(), attlingar: new Set() };
+let vald = mitten[0], vy = 'trad';
+const oppna = { upp: new Set(), ner: new Set() };
+const grenAv = (p, r) => r === 'upp' ? [p.far, p.mor].filter(Boolean) : p.barn_ids;
 
-const barnAv = (p, m) => m === 'anfader' ? [p.far, p.mor].filter(Boolean) : p.barn_ids;
+/* make och maka känns igen på att de har exakt samma barn */
+function partner(id){
+  const b = P[id].barn_ids;
+  if (!b.length) return null;
+  const n = D.personer.find(q => q.id !== id && q.barn_ids.length === b.length
+                              && q.barn_ids.every(x => b.includes(x)));
+  return n ? n.id : null;
+}
+function sattMitt(id){
+  const par = partner(id);
+  mitten = (par ? [id, par] : [id]).sort((a, b) => P[a].ord - P[b].ord);
+  forvalj('upp'); forvalj('ner');
+}
+const barnenIMitten = () => [...new Set(mitten.flatMap(id => P[id].barn_ids))];
 
-function forvalj(m){
-  oppna[m].clear();
-  (function gr(id, d){
-    if (d > 2) return;
-    oppna[m].add(id);
-    barnAv(P[id], m).forEach(k => gr(k, d + 1));
-  })(rot[m], 0);
+function forvalj(r){
+  oppna[r].clear();
+  const max = r === 'upp' ? 3 : 4;
+  const start = r === 'upp' ? mitten : barnenIMitten();
+  start.forEach(id => (function gr(x, d){
+    if (d > max) return;
+    oppna[r].add(x);
+    grenAv(P[x], r).forEach(k => gr(k, d + 1));
+  })(id, 0));
 }
 
 /* ---------- träd ---------- */
-function nod(id, m){
-  const p = P[id], kids = barnAv(p, m), ute = oppna[m].has(id);
+function nod(id, r, ärMitten){
+  const p = P[id], gren = ärMitten ? grenAv(p, r) : grenAv(p, r), ute = oppna[r].has(id);
   const kl = ['card', p.kon === 'M' ? 'man' : p.kon === 'K' ? 'kvinna' : '',
-              p.namn ? '' : 'tom', id === vald ? 'sel' : ''].filter(Boolean).join(' ');
+              p.namn ? '' : 'tom', ärMitten ? 'mitt' : '', id === vald ? 'sel' : ''].filter(Boolean).join(' ');
   const o = ort(p), lv = levnad(p);
   let h = '<li><div class="nod"><button class="' + kl + '" data-id="' + id + '">'
         + '<span class="coord">' + esc(id) + '</span>'
@@ -67253,29 +67557,90 @@ function nod(id, m){
         + (lv ? '<span class="liv">' + esc(lv) + '</span>' : '')
         + (o ? '<span class="ort">' + esc(o) + '</span>' : '')
         + '</button>';
-  if (kids.length) h += '<button class="knapp" data-vik="' + id + '" aria-expanded="' + ute
+  if (gren.length) h += '<button class="knapp" data-vik="' + r + ':' + id + '" aria-expanded="' + ute
         + '" aria-label="' + (ute ? 'Fäll ihop' : 'Fäll ut') + '">' + (ute ? '\u2212' : '+') + '</button>';
   h += '</div>';
-  if (kids.length && ute) h += '<ul>' + kids.map(k => nod(k, m)).join('') + '</ul>';
+  if (gren.length && ute) h += '<ul>' + gren.map(k => nod(k, r)).join('') + '</ul>';
   return h + '</li>';
 }
 
-function djup(id, m, d){
-  d = d || 0;
-  if (!oppna[m].has(id)) return d;
-  return barnAv(P[id], m).reduce((mx, k) => Math.max(mx, djup(k, m, d + 1)), d);
+function ritaTrad(){
+  const barn = barnenIMitten();
+  const namn = mitten.map(id => visningsnamn(P[id])).join(' och ');
+  let h = '<p class="bildtext">Mitten är ' + esc(namn)
+        + '. Åt vänster går anfäderna bakåt i tiden, åt höger barn, barnbarn och barnbarnsbarn. '
+        + 'Klicka på plustecknet för att fälla ut en gren.</p>'
+        + '<div class="timglas">'
+        + '<div class="halva vanster"><ul class="tree">'
+        + mitten.map(id => nod(id, 'upp', true)).join('') + '</ul></div>'
+        + '<div class="mittlinje"><span>Utgångspunkt</span></div>'
+        + '<div class="halva hoger">';
+  h += barn.length
+     ? '<ul class="tree"><li><div class="ankare"></div><ul>' + barn.map(id => nod(id, 'ner')).join('') + '</ul></li></ul>'
+     : '<p class="bildtext" style="margin:0 0 0 30px">Inga barn i materialet.</p>';
+  document.getElementById('c-trad').innerHTML = h + '</div></div>';
+}
+function centrera(){
+  const k = document.querySelector('#c-trad .card.mitt');
+  if (k) k.scrollIntoView({ block: 'center', inline: 'center' });
 }
 
-function ritaTrad(m){
-  document.getElementById('c-' + m).innerHTML = '<ul class="tree">' + nod(rot[m], m) + '</ul>';
-  const start = GEN.indexOf(P[rot[m]].gen), n = djup(rot[m], m) + 1;
-  const namn = [];
-  for (let i = 0; i < n; i++){
-    const g = m === 'anfader' ? GEN[start + i] : ['I','A','B','C','D'][ ['I','A','B','C','D'].indexOf(P[rot[m]].gen) + i ];
-    namn.push(g || '');
+/* ---------- gå till person i trädet ---------- */
+function vag(id, r){
+  const nasta = x => r === 'ner'
+    ? (P[x].far || P[x].mor)
+    : (D.personer.find(q => (q.far === x || q.mor === x) && GEN.indexOf(q.gen) > -1) || {}).id;
+  let cur = id, ut = [], n = 0;
+  while (cur && n++ < 40){
+    ut.push(cur);
+    if (mitten.includes(cur)) return ut;
+    cur = nasta(cur);
   }
-  document.getElementById('r-' + m).innerHTML =
-    namn.map(g => '<span>' + (g ? 'GEN ' + esc(g) : '') + '</span>').join('');
+  return null;
+}
+function fokusera(id){
+  const ner = vag(id, 'ner'), upp = ner ? null : vag(id, 'upp');
+  (ner || []).forEach(x => oppna.ner.add(x));
+  (upp || []).forEach(x => oppna.upp.add(x));
+  vy = 'trad'; byt('trad'); vald = id; ritaTrad(); visaPerson(id);
+  const k = document.querySelector('#c-trad .card[data-id="' + id + '"]');
+  if (k) k.scrollIntoView({ block: 'center', inline: 'center' });
+}
+
+/* ---------- släktskap ---------- */
+function anlinje(id){
+  const m = new Map(); let kö = [[id, 0]];
+  while (kö.length){
+    const [x, d] = kö.shift();
+    if (m.has(x) && m.get(x) <= d) continue;
+    m.set(x, d);
+    [P[x].far, P[x].mor].filter(Boolean).forEach(y => kö.push([y, d + 1]));
+  }
+  return m;
+}
+const UPP = ['', 'förälder', 'mor- eller farförälder', 'gammelförälder'];
+const NER = ['', 'barn', 'barnbarn', 'barnbarnsbarn'];
+const PAR = { '1,1':'syskon', '1,2':'syskonbarn', '1,3':'syskonbarnbarn',
+              '2,1':'förälders syskon', '2,2':'kusin', '2,3':'kusinbarn', '2,4':'kusinbarnbarn',
+              '3,1':'mor- eller farförälders syskon', '3,2':'förälders kusin',
+              '3,3':'syssling', '3,4':'sysslingbarn', '3,5':'sysslingbarnbarn',
+              '4,3':'förälders syssling', '4,4':'brylling', '4,5':'bryllingbarn',
+              '5,5':'pyssling' };
+function slaktskap(a, b){
+  if (!P[a] || !P[b]) return '';
+  if (a === b) return 'samma person';
+  const A = anlinje(a), B = anlinje(b);
+  let bäst = null;
+  A.forEach((da, x) => {
+    if (!B.has(x)) return;
+    const db = B.get(x);
+    if (!bäst || da + db < bäst[1] + bäst[2]) bäst = [x, da, db];
+  });
+  if (!bäst) return 'inget känt släktskap i materialet';
+  const [x, da, db] = bäst;
+  if (db === 0) return UPP[da] || ('anfader, ' + da + ' led bakåt');
+  if (da === 0) return NER[db] || ('ättling, ' + db + ' led framåt');
+  return PAR[da + ',' + db] || ('gemensam anfader ' + visningsnamn(P[x]) + ', ' + da + ' led upp mot ' + db);
 }
 
 /* ---------- detaljruta ---------- */
@@ -67293,8 +67658,14 @@ function visaPerson(id){
   const p = P[id];
   let h = '<div class="pcoord">' + esc(p.id) + ' · ' + esc(p.blad) + '</div>'
         + '<h2>' + esc(visningsnamn(p)) + '</h2>'
-        + (p.namn ? '' : '<p class="tomtext">Ansedeln finns i kalkylarket men är aldrig ifylld.</p>');
+        + (p.namn ? '' : '<p class="tomtext">Ansedeln finns i kalkylarket men är aldrig ifylld.</p>')
+        + '<div class="knappar">'
+        + '<button class="minknapp" data-mitt="' + p.id + '">Sätt som mitten</button>'
+        + (p.id === jag ? '' : '<button class="minknapp" data-jag="' + p.id + '">Räkna släktskap härifrån</button>')
+        + '</div>';
+  const rel = id === jag ? '' : slaktskap(jag, id);
   h += '<dl>'
+    + rad('Släktskap', rel ? '<span class="slakt">' + esc(rel) + '</span> till ' + esc(visningsnamn(P[jag])) : '')
     + rad('Yrke', esc(p.yrke))
     + rad('Född', handelse(p.fodd))
     + rad('Döpt', handelse(p.dopt))
@@ -67345,30 +67716,6 @@ function visaPerson(id){
   if (k) k.classList.add('sel');
 }
 
-/* ---------- gå till person i trädet ---------- */
-function fokusera(id){
-  const p = P[id];
-  const m = GEN.indexOf(p.gen) > -1 ? 'anfader' : 'attlingar';
-  if (m === 'anfader'){
-    rot.anfader = ROT; forvalj('anfader');
-    // öppna hela vägen ned till personen genom att följa far/mor uppåt
-    let cur = id, skydd = 0;
-    while (cur && skydd++ < 40){ oppna.anfader.add(cur); if (cur === ROT) break; cur = foraldervag(cur); }
-  } else {
-    rot.attlingar = ROT; forvalj('attlingar');
-    let cur = id, skydd = 0;
-    while (cur && skydd++ < 40){ oppna.attlingar.add(cur); if (cur === ROT) break; cur = P[cur].far || P[cur].mor; }
-  }
-  byt(m); vald = id; ritaTrad(m); visaPerson(id);
-  const k = document.querySelector('#c-' + m + ' .card[data-id="' + id + '"]');
-  if (k) k.scrollIntoView({ block: 'center', inline: 'center' });
-}
-function foraldervag(id){
-  // barnet som leder tillbaka mot roten: den vars far/mor är denna person
-  for (const q of D.personer) if ((q.far === id || q.mor === id) && GEN.indexOf(q.gen) > -1) return q.id;
-  return null;
-}
-
 /* ---------- register ---------- */
 function ritaRegister(filter){
   const f = (filter || '').toLowerCase().trim();
@@ -67416,24 +67763,31 @@ function ritaOm(){
 
 /* ---------- vyer ---------- */
 function byt(v){
-  vy = v;
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.vy === v)));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  vy = v;
   document.getElementById('sok').placeholder =
     v === 'bilagor' ? 'Sök i bilagorna' : 'Sök namn, ort, år eller VII:17';
 }
 
 /* ---------- händelser ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-vik],[data-id],[data-ga],.tab');
+  const t = e.target.closest('[data-vik],[data-id],[data-ga],[data-mitt],[data-jag],.tab');
   if (!t) return;
   if (t.classList.contains('tab')){ byt(t.dataset.vy); if (t.dataset.vy === 'bilagor') ritaBilagor(document.getElementById('sok').value); return; }
   if (t.dataset.vik){
-    const m = vy === 'attlingar' ? 'attlingar' : 'anfader';
-    oppna[m].has(t.dataset.vik) ? oppna[m].delete(t.dataset.vik) : oppna[m].add(t.dataset.vik);
-    ritaTrad(m); return;
+    const [r, id] = t.dataset.vik.split(/:(.+)/);
+    oppna[r].has(id) ? oppna[r].delete(id) : oppna[r].add(id);
+    ritaTrad(); return;
   }
   if (t.dataset.ga){ fokusera(t.dataset.ga); return; }
+  if (t.dataset.mitt){
+    sattMitt(t.dataset.mitt); vald = t.dataset.mitt; byt('trad'); ritaTrad(); visaPerson(t.dataset.mitt);
+    centrera(); return;
+  }
+  if (t.dataset.jag){
+    jag = t.dataset.jag; document.getElementById('jag').value = jag; visaPerson(vald); return;
+  }
   if (t.dataset.id){
     if (t.classList.contains('lank')) fokusera(t.dataset.id); else visaPerson(t.dataset.id);
   }
@@ -67445,7 +67799,7 @@ const sok = document.getElementById('sok');
 sok.addEventListener('input', () => {
   const v = sok.value.trim();
   if (vy === 'bilagor'){ ritaBilagor(v); return; }
-  if (!v){ document.getElementById('traff').textContent = ''; if (vy === 'register') ritaRegister(''); return; }
+  if (!v){ document.getElementById('traff').textContent = ''; ritaRegister(''); return; }
   if (P[v.toUpperCase()]){ fokusera(v.toUpperCase()); return; }
   byt('register'); ritaRegister(v);
 });
@@ -67453,9 +67807,16 @@ sok.addEventListener('input', () => {
 /* ---------- start ---------- */
 document.getElementById('undertitel').textContent =
   D.meta.antal_personer + ' personer ur ' + new Set(D.personer.map(p => p.blad)).size + ' ansedlar';
-forvalj('anfader'); forvalj('attlingar');
-ritaTrad('anfader'); ritaTrad('attlingar'); ritaRegister(''); ritaOm();
-visaPerson(ROT);
+const val = document.getElementById('jag');
+val.innerHTML = D.personer.filter(p => p.namn)
+  .map(p => '<option value="' + p.id + '"' + (p.id === jag ? ' selected' : '') + '>'
+          + esc(visningsnamn(p)) + '  ' + esc(p.id) + '</option>').join('');
+val.addEventListener('change', () => { jag = val.value; visaPerson(vald); });
+
+forvalj('upp'); forvalj('ner');
+ritaTrad(); ritaRegister(''); ritaOm();
+visaPerson(mitten[0]);
+centrera();
 if (window.innerWidth < 760) document.getElementById('panel').classList.remove('on');
 </script>
 </body>
