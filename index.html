@@ -8,7 +8,7 @@
 :root{
   --paper:#E6E7E1; --card:#F6F6F2; --ink:#191D1F; --ink2:#5A615F;
   --rule:#C5C8C0; --rule2:#DDDFD8; --blod:#8A2B24; --gron:#35635A;
-  --col:246px; --cardw:212px;
+  --cardw:172px; --gap:28px;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 }
@@ -55,55 +55,46 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
 .view.on{display:block}
 
 /* ---------- timglas: anfader at vanster, attlingar at hoger ---------- */
-.canvas{width:max-content;min-width:100%;padding:20px 30px 90px 20px}
-.bildtext{
-  font:11px/1.7 var(--mono);color:var(--ink2);letter-spacing:.04em;
-  max-width:74ch;margin:0 0 18px;
-}
+.canvas{width:max-content;min-width:100%;padding:20px 34px 90px 24px}
+.bildtext{font:11px/1.7 var(--mono);color:var(--ink2);letter-spacing:.04em;max-width:76ch;margin:0 0 20px}
 .timglas{display:flex;align-items:center;width:max-content;min-width:100%}
 .halva{flex:0 0 auto}
-.halva.vanster{
-  direction:rtl;
-  background-image:repeating-linear-gradient(to left,var(--rule2) 0 1px,transparent 1px var(--col));
-  background-position:right 0;
-}
-.halva.hoger{
-  background-image:repeating-linear-gradient(to right,var(--rule2) 0 1px,transparent 1px var(--col));
-  background-position:34px 0;
-}
+.halva.vanster{direction:rtl}
 .mittlinje{flex:0 0 2px;align-self:stretch;background:var(--blod);position:relative}
 .mittlinje span{
   position:sticky;top:12px;display:block;writing-mode:vertical-rl;margin-left:7px;
-  font:10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blod);
-  white-space:nowrap;
+  font:9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blod);white-space:nowrap;
 }
 
-/* ---------- trad ---------- */
-ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}
-ul.tree ul{padding-inline-start:var(--col)}
-ul.tree li{position:relative;padding:4px 0}
-ul.tree ul>li::before{
-  content:"";position:absolute;inset-inline-start:calc(-1 * var(--col) + var(--cardw));top:22px;
-  width:calc(var(--col) - var(--cardw));border-top:1px solid var(--rule);
+/* ---------- trad: varje nod star mitt for sin gren ---------- */
+ul.tree,.gren>ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.gren{display:flex;align-items:center}
+.gren>.nod{position:relative;flex:0 0 auto;width:var(--cardw)}
+.gren>ul{margin-inline-start:var(--gap)}
+.gren>ul>.gren{position:relative;padding:2px 0}
+/* stump ut fran kortet, lodrat rygg, stump in till varje barn */
+.nod.har::after{
+  content:"";position:absolute;top:50%;inset-inline-end:calc(var(--gap) / -2);
+  width:calc(var(--gap) / 2);border-top:1px solid var(--rule);
 }
-ul.tree ul>li::after{
-  content:"";position:absolute;inset-inline-start:calc(-1 * var(--col) + var(--cardw));top:0;bottom:0;
+.gren>ul>.gren::before{
+  content:"";position:absolute;top:50%;inset-inline-start:calc(var(--gap) / -2);
+  width:calc(var(--gap) / 2);border-top:1px solid var(--rule);
+}
+.gren>ul>.gren::after{
+  content:"";position:absolute;inset-inline-start:calc(var(--gap) / -2);top:0;bottom:0;
   border-inline-start:1px solid var(--rule);
 }
-ul.tree ul>li:first-child::after{top:22px}
-ul.tree ul>li:last-child::after{bottom:calc(100% - 22px)}
-ul.tree ul>li:only-child::after{display:none}
-/* barnen hakar i mittlinjen i stallet for i ett kort */
-.ankare{height:0;width:0}
-.hoger>ul.tree>li>ul{padding-inline-start:34px}
-.hoger>ul.tree>li>ul>li::before{inset-inline-start:-34px;width:34px}
-.hoger>ul.tree>li>ul>li::after{inset-inline-start:-34px}
+.gren>ul>.gren:first-child::after{top:50%}
+.gren>ul>.gren:last-child::after{bottom:50%}
+.gren>ul>.gren:only-child::after{display:none}
+.nod.tomnod{width:0}
 
-.nod{position:relative;width:var(--cardw)}
+/* ---------- kort ---------- */
 .card{
-  position:relative;width:var(--cardw);background:var(--card);direction:ltr;
+  position:relative;width:100%;background:var(--card);direction:ltr;
   border:1px solid var(--rule);border-left:3px solid var(--rule);
-  padding:7px 10px 8px;text-align:left;display:block;
+  padding:5px 8px 6px;text-align:left;display:block;
 }
 .card:hover{border-color:var(--ink2)}
 .card:focus-visible{outline:2px solid var(--gron);outline-offset:2px}
@@ -111,17 +102,29 @@ ul.tree ul>li:only-child::after{display:none}
 .card.man{border-left-color:var(--gron)}
 .card.kvinna{border-left-color:var(--blod)}
 .card.tom{background:transparent;border-style:dashed;color:var(--ink2)}
-.card.mitt{background:#fff;border-color:var(--blod);border-width:2px;border-left-width:4px;padding:10px 12px 11px}
-.coord{font:10px/1.4 var(--mono);letter-spacing:.1em;color:var(--blod);display:block}
-.card.tom .coord{color:var(--ink2)}
-.namn{font-size:15px;line-height:1.25;display:block;margin:1px 0 2px}
-.card.mitt .namn{font-size:17px}
+.namn{font-size:13px;line-height:1.3;display:block}
 .card.tom .namn{font-style:italic}
-.liv,.ort{font:10px/1.4 var(--mono);color:var(--ink2);display:block}
+.meta{
+  font:9px/1.5 var(--mono);color:var(--ink2);display:block;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.coord{color:var(--blod);letter-spacing:.08em}
+.card.tom .coord{color:var(--ink2)}
+
+/* mitten: paret inramat, med linjen tatt intill */
+.parblock{
+  width:calc(var(--cardw) + 14px);background:#fff;border:2px solid var(--blod);
+  padding:5px;display:flex;flex-direction:column;gap:5px;
+}
+.parblock .card{background:var(--card)}
+.parblock .namn{font-size:14px}
+.card.mitt{border-color:var(--blod);border-width:2px;border-left-width:4px;padding:7px 9px 8px}
+.card.mitt .namn{font-size:14px}
+
 .knapp{
-  position:absolute;inset-inline-end:-11px;top:8px;width:20px;height:20px;z-index:2;
-  border:1px solid var(--rule);background:var(--paper);border-radius:50%;
-  font:12px/18px var(--mono);text-align:center;color:var(--ink2);padding:0;
+  position:absolute;inset-inline-end:-11px;top:50%;transform:translateY(-50%);
+  width:19px;height:19px;z-index:2;border:1px solid var(--rule);background:var(--paper);
+  border-radius:50%;font:11px/17px var(--mono);text-align:center;color:var(--ink2);padding:0;
 }
 .knapp:hover{border-color:var(--ink);color:var(--ink)}
 .knapp:focus-visible{outline:2px solid var(--gron);outline-offset:1px}
@@ -67507,11 +67510,13 @@ const ar  = s => (String(s || '').match(/\b(1[4-9]\d\d|20\d\d)/) || [''])[0];
 function levnad(p){
   const f = ar(p.fodd.datum) || ar(p.fodd.raw), d = ar(p.dod.datum) || ar(p.dod.raw);
   if (!f && !d) return '';
-  return (f ? 'f. ' + f : '') + (f && d ? '   ' : '') + (d ? 'd. ' + d : '');
+  return (f ? 'f. ' + f : '') + (f && d ? ' ' : '') + (d ? 'd. ' + d : '');
 }
 function ort(p){
-  const t = [p.namn_ort, p.fodd.plats].filter(Boolean).join(' ').replace(/^i\s+/i, '');
-  return t.length > 30 ? t.slice(0, 29) + '…' : t;
+  const delar = [p.namn_ort, p.fodd.plats].map(s => String(s || '').replace(/^i\s+/i, '').trim()).filter(Boolean);
+  const unika = delar.filter((s, i) => delar.findIndex(x => x.toLowerCase() === s.toLowerCase()) === i);
+  const t = unika.join(' ');
+  return t.length > 26 ? t.slice(0, 25) + '…' : t;
 }
 function visningsnamn(p){ return p.namn || 'okänd'; }
 
@@ -67546,42 +67551,69 @@ function forvalj(r){
 }
 
 /* ---------- träd ---------- */
-function nod(id, r, ärMitten){
-  const p = P[id], gren = ärMitten ? grenAv(p, r) : grenAv(p, r), ute = oppna[r].has(id);
+function kort(id, mitt){
+  const p = P[id];
   const kl = ['card', p.kon === 'M' ? 'man' : p.kon === 'K' ? 'kvinna' : '',
-              p.namn ? '' : 'tom', ärMitten ? 'mitt' : '', id === vald ? 'sel' : ''].filter(Boolean).join(' ');
-  const o = ort(p), lv = levnad(p);
-  let h = '<li><div class="nod"><button class="' + kl + '" data-id="' + id + '">'
-        + '<span class="coord">' + esc(id) + '</span>'
-        + '<span class="namn">' + esc(visningsnamn(p)) + '</span>'
-        + (lv ? '<span class="liv">' + esc(lv) + '</span>' : '')
-        + (o ? '<span class="ort">' + esc(o) + '</span>' : '')
-        + '</button>';
-  if (gren.length) h += '<button class="knapp" data-vik="' + r + ':' + id + '" aria-expanded="' + ute
-        + '" aria-label="' + (ute ? 'Fäll ihop' : 'Fäll ut') + '">' + (ute ? '\u2212' : '+') + '</button>';
-  h += '</div>';
-  if (gren.length && ute) h += '<ul>' + gren.map(k => nod(k, r)).join('') + '</ul>';
-  return h + '</li>';
+              p.namn ? '' : 'tom', mitt ? 'mitt' : '', id === vald ? 'sel' : ''].filter(Boolean).join(' ');
+  const meta = [levnad(p), ort(p)].filter(Boolean).join(' \u00b7 ');
+  return '<button class="' + kl + '" data-id="' + id + '">'
+       + '<span class="namn">' + esc(visningsnamn(p)) + '</span>'
+       + '<span class="meta"><span class="coord">' + esc(id) + '</span>'
+       + (meta ? ' \u00b7 ' + esc(meta) : '') + '</span>'
+       + '</button>';
+}
+function vikknapp(nyckel, ute){
+  return '<button class="knapp" data-vik="' + nyckel + '" aria-expanded="' + ute
+       + '" aria-label="' + (ute ? 'Fäll ihop' : 'Fäll ut') + '">' + (ute ? '\u2212' : '+') + '</button>';
+}
+function nod(id, r){
+  const gren = grenAv(P[id], r), ute = oppna[r].has(id), utfallt = gren.length && ute;
+  return '<li class="gren"><div class="nod' + (utfallt ? ' har' : '') + '">'
+       + kort(id) + (gren.length ? vikknapp(r + ':' + id, ute) : '') + '</div>'
+       + (utfallt ? '<ul>' + gren.map(k => nod(k, r)).join('') + '</ul>' : '')
+       + '</li>';
 }
 
 function ritaTrad(){
   const barn = barnenIMitten();
-  const namn = mitten.map(id => visningsnamn(P[id])).join(' och ');
-  let h = '<p class="bildtext">Mitten är ' + esc(namn)
-        + '. Åt vänster går anfäderna bakåt i tiden, åt höger barn, barnbarn och barnbarnsbarn. '
-        + 'Klicka på plustecknet för att fälla ut en gren.</p>'
-        + '<div class="timglas">'
-        + '<div class="halva vanster"><ul class="tree">'
-        + mitten.map(id => nod(id, 'upp', true)).join('') + '</ul></div>'
-        + '<div class="mittlinje"><span>Utgångspunkt</span></div>'
-        + '<div class="halva hoger">';
-  h += barn.length
-     ? '<ul class="tree"><li><div class="ankare"></div><ul>' + barn.map(id => nod(id, 'ner')).join('') + '</ul></li></ul>'
-     : '<p class="bildtext" style="margin:0 0 0 30px">Inga barn i materialet.</p>';
-  document.getElementById('c-trad').innerHTML = h + '</div></div>';
+  const par = mitten.length === 2;
+  const nagonUte = mitten.some(id => oppna.upp.has(id) && grenAv(P[id], 'upp').length);
+  let vanster;
+  if (par){
+    // paret star ihop; en tunn förgrening håller isär hans och hennes föräldrar
+    const fantom = mitten.map(id => {
+      const f = grenAv(P[id], 'upp');
+      return '<li class="gren"><div class="nod tomnod' + (f.length ? ' har' : '') + '"></div>'
+           + (f.length ? '<ul>' + f.map(k => nod(k, 'upp')).join('') + '</ul>' : '') + '</li>';
+    }).join('');
+    vanster = '<ul class="tree"><li class="gren">'
+            + '<div class="nod parblock' + (nagonUte ? ' har' : '') + '">'
+            + mitten.map(id => kort(id)).join('')
+            + vikknapp('upp:*', nagonUte) + '</div>'
+            + (nagonUte ? '<ul>' + fantom + '</ul>' : '') + '</li></ul>';
+  } else {
+    const id = mitten[0], f = grenAv(P[id], 'upp'), ute = oppna.upp.has(id);
+    vanster = '<ul class="tree"><li class="gren">'
+            + '<div class="nod' + (f.length && ute ? ' har' : '') + '">'
+            + kort(id, true) + (f.length ? vikknapp('upp:' + id, ute) : '') + '</div>'
+            + (f.length && ute ? '<ul>' + f.map(k => nod(k, 'upp')).join('') + '</ul>' : '')
+            + '</li></ul>';
+  }
+  const hoger = barn.length
+    ? '<ul class="tree"><li class="gren"><div class="nod tomnod har"></div><ul>'
+      + barn.map(id => nod(id, 'ner')).join('') + '</ul></li></ul>'
+    : '<p class="bildtext" style="margin:0 0 0 34px">Inga barn i materialet.</p>';
+
+  document.getElementById('c-trad').innerHTML =
+      '<p class="bildtext">Mitten är ' + esc(mitten.map(id => visningsnamn(P[id])).join(' och '))
+    + '. Åt vänster går anfäderna bakåt i tiden, åt höger barn, barnbarn och barnbarnsbarn. '
+    + 'Plustecknet fäller ut en gren, minus fäller ihop.</p>'
+    + '<div class="timglas"><div class="halva vanster">' + vanster + '</div>'
+    + '<div class="mittlinje"><span>Utgångspunkt</span></div>'
+    + '<div class="halva hoger">' + hoger + '</div></div>';
 }
 function centrera(){
-  const k = document.querySelector('#c-trad .card.mitt');
+  const k = document.querySelector('#c-trad .parblock, #c-trad .card.mitt');
   if (k) k.scrollIntoView({ block: 'center', inline: 'center' });
 }
 
@@ -67777,7 +67809,9 @@ document.addEventListener('click', e => {
   if (t.classList.contains('tab')){ byt(t.dataset.vy); if (t.dataset.vy === 'bilagor') ritaBilagor(document.getElementById('sok').value); return; }
   if (t.dataset.vik){
     const [r, id] = t.dataset.vik.split(/:(.+)/);
-    oppna[r].has(id) ? oppna[r].delete(id) : oppna[r].add(id);
+    const mal = id === '*' ? mitten : [id];
+    const alla = mal.every(x => oppna[r].has(x));
+    mal.forEach(x => alla ? oppna[r].delete(x) : oppna[r].add(x));
     ritaTrad(); return;
   }
   if (t.dataset.ga){ fokusera(t.dataset.ga); return; }
